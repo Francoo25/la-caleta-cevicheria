@@ -7,7 +7,7 @@
   background-image:
     radial-gradient(ellipse at 20% 20%, rgba(245, 241, 230, 0.05), transparent 60%),
     radial-gradient(ellipse at 80% 80%, rgba(245, 241, 230, 0.04), transparent 55%);
-  padding-block: var(--space-3xl) var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
   overflow: hidden;
 }
 

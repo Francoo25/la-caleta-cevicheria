@@ -78,4 +78,26 @@ Registro de decisiones puntuales tomadas durante el desarrollo. El "qué" vive e
 
 A diferencia de `farodev-site` (que primero publicó con `base: "/"` y tuvo que corregir después el bug de pantalla en blanco en GitHub Pages), este proyecto fijó `base: "/la-caleta-cevicheria/"` desde el primer build, evitando ese mismo bug desde el inicio - el nombre del repo (`la-caleta-cevicheria`) es distinto al de la carpeta local (`negocio-local-demo`), así que hay que confirmar el nombre real del repo publicado (`git remote -v`) antes de fijar `base`, no asumirlo del nombre de la carpeta.
 
+---
+
+## 2026-09-18 - Estudio de 4 referencias nuevas (kitanogurume.co.jp, Caverta, Locale.be) - solo se aplicó lo que no rompía reglas ya documentadas
+
+**Decisión:** de las 4 URLs de referencia pasadas por el usuario, se descartó reproducir el hero de Caverta (foto de producto a pantalla completa + kicker "HAPPY HOURS AT" sobre el título) porque viola dos reglas explícitas de `DESIGN.md` ("Don't agregar kickers/eyebrows sobre encabezados" y "Don't simular fotografía real de platos/local"). En vez de eso se adaptaron dos patrones que sí encajan en el mundo ilustrado:
+- El badge circular de marca de Locale.be (dos sellos superpuestos a fotos de interior) se reinterpretó como un **sello de tinta de caucho** ("MERCADO DEL DÍA · CHORRILLOS · LIMA") estampado sobre la carta de papel en `Menu.jsx`, con `mix-blend-mode: multiply` para que se vea como tinta sobre papel y no como un logo/foto pegado. Reutiliza el color `--color-stamp-deep` ya existente (el nombre "sello de mercado" del token ya apuntaba a esta idea).
+- El patrón de olas "seigaiha" de fondo de kitanogurume.co.jp se reinterpretó como una **costura de olas a tiza** (línea, no relleno) entre la última sección y el footer (`Footer.jsx`), en vez de un patrón repetido a pantalla completa que rompería "La Regla de la Pizarra Siempre Visible".
+
+**Por qué:** el usuario pidió explícitamente "aplícalos" tras ver el estudio de las 4 referencias, pero se le consultó primero cómo resolver el conflicto con las reglas ya documentadas (ver `AskUserQuestion` en la conversación) y eligió la opción "solo lo que no rompe reglas" en vez de redecidir esas dos reglas del sistema de diseño.
+
+**Cómo aplica:** el sello usa una animación de "estampado" (`spring`, escala 1.6→1 con rotación, `whileInView`) distinta al reveal blur→foco estándar del resto del sitio, porque imita el gesto físico de presionar un sello de caucho, no una revelación de contenido de lectura.
+
+---
+
+## 2026-09-18 - Ajustes visuales post-aplicación: padding del hero y costura de olas del footer
+
+**Decisión:** dos correcciones sobre lo recién aplicado:
+1. `Hero.module.css`: `padding-block` pasó de `var(--space-3xl) var(--space-2xl)` a `var(--space-xl) var(--space-2xl)` (top de 8rem a 4rem). El header es `sticky`, no overlay, así que ese aire extra arriba no cumplía ninguna función de despeje, solo alejaba el contenido del header.
+2. `Footer.jsx`/`Footer.module.css`: la costura de olas (agregada en la entrada anterior) se redibujó de un `<path>` con `stroke` flotando sobre el footer a un `<path>` con `fill="currentColor"` que ocupa todo el ancho hasta el fondo de su propio viewBox, posicionado con `bottom: 100%` (en vez de `top:-1px` + `translateY(-100%)`). Antes se veía la línea de olas Y, debajo, el borde recto del rectángulo del footer (dos costuras superpuestas); ahora el relleno de la ola llega exactamente hasta el borde superior real del footer con el mismo color de fondo (`--color-board-soft`), así que la única costura visible es la curva - el footer "termina" en ola, no en rectángulo con una ola decorativa encima.
+
+**Por qué:** feedback directo del usuario viendo el sitio corriendo en local (`npm run dev`).
+
 **Bug encontrado y corregido antes de confirmar el cambio:** el CTA "Pedir por WhatsApp" del header aparecía también en la vista mobile, superpuesto al botón de abrir/cerrar el menú - mismo bug ya documentado en `farodev-site`: un empate de especificidad entre `.btn` (global) y `.headerCta` (CSS module, `display: none` en mobile) se resolvía a favor de quien se inyectaba último en el bundle final, y `main.jsx` importaba `App.jsx` (que arrastra el CSS de los componentes) antes que `global.css`. Se corrigió invirtiendo el orden de imports en `main.jsx` (estilos globales antes que `App`), verificado con Playwright (antes: el CTA visible con `display: flex` en mobile; después: oculto correctamente, `display: none`).
