@@ -1,0 +1,15 @@
+.floatWhatsapp {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-stamp);
+  color: var(--color-chalk-white);
+  box-shadow: var(--shadow-chalk);
+}

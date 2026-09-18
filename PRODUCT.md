@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS, sin framework (delegado: consistente con el paquete Estándar de FaroDev que este sitio demuestra - 3 a 5 páginas, sin necesidad de panel de administración ni contenido editable con frecuencia).
+React + Vite + Framer Motion (proyecto fuente en `/web`), compilado a HTML/CSS/JS estático que se publica desde la raíz del repo - sigue sin backend ni panel de administración (consistente con el paquete Estándar de FaroDev que este sitio demuestra - 3 a 5 páginas, sin contenido editable con frecuencia), solo cambió de "escrito a mano" a "compilado con un bundler" para poder usar Framer Motion y componentes de 21st.dev/magic (ver `TOOLS.md`), siguiendo el mismo cambio ya hecho en `farodev-site`. La versión anterior sin build step queda archivada en `archive/index-v1.html` (ver `docs/decisions.md`).
 
 ## Users
 

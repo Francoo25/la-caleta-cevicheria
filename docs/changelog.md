@@ -16,6 +16,10 @@
 - Corregido: el sistema de reveal-on-scroll no tenía ningún elemento marcado con `data-reveal` (nunca se activaba).
 - Descartado: integración de Lenis (scroll suave) - no funcionaba en este entorno y rompía la navegación por anclas.
 
-## Pendiente
+## 2026-09-18 - Reconstrucción del sitio con React + Vite + Framer Motion
 
-- Documentar como repo de GitHub si se decide publicar (aún no inicializado como git).
+- Reconstruido el sitio completo en un proyecto Vite + React (`/web`), usando Framer Motion para toda la animación: reveal blur→foco (`whileInView`, mismo timing que la v1), parallax del polvo de tiza, dibujo del subrayado del hero, hover/tap de los botones, menú móvil con `AnimatePresence`. Mismo contenido, copy, carta y dirección visual "La Pizarra del Muelle" que la v1; mismos tokens de `DESIGN.md`.
+- `web/vite.config.js` con `base: "/la-caleta-cevicheria/"` desde el inicio (GitHub Pages de proyecto), evitando desde el arranque el bug de pantalla en blanco que sí ocurrió primero en `farodev-site` (ver `docs/decisions.md`).
+- Corregido antes de confirmar el cambio: el CTA "Pedir por WhatsApp" del header aparecía también en mobile superpuesto al botón de menú - mismo bug de orden de imports CSS (`.btn` global ganándole al `display: none` del módulo) ya documentado y resuelto en `farodev-site`.
+- La versión anterior (HTML/CSS/JS plano, sin build step) queda archivada en `archive/index-v1.html` como referencia histórica. De ahora en adelante los cambios al sitio se hacen en `web/src/` y se compilan con `npm run build`.
+- Verificado con Playwright en desktop (1400px), tablet (800px) y mobile (390px): sin errores de consola ni requests fallidos, reveal/hover/menú móvil funcionando.

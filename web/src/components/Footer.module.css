@@ -1,0 +1,20 @@
+.footer {
+  background: var(--color-board-soft);
+  padding-block: var(--space-lg);
+}
+
+.inner {
+  text-align: center;
+  color: var(--color-chalk-white);
+  opacity: 0.8;
+  font-size: var(--text-body-sm);
+}
+.inner p + p {
+  margin-top: var(--space-2xs);
+}
+
+.credit a {
+  color: var(--color-chalk-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

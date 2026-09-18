@@ -1,0 +1,19 @@
+.contact {
+  text-align: center;
+}
+
+.contactInner {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.contactSubtitle {
+  margin-top: var(--space-md);
+  color: var(--color-chalk-white);
+  opacity: 0.85;
+  font-size: 1.0625rem;
+}
+
+.cta {
+  margin-top: var(--space-xl);
+}
