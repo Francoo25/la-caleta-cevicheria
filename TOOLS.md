@@ -55,3 +55,20 @@ Cuando el usuario pasa un sitio de referencia para reproducir un patrón de inte
 3. **UI/UX Pro Max** (si hace falta redecidir algo visual) - filtrar el resultado para que encaje con la identidad de La Caleta ("La Pizarra del Muelle": pizarra, papel, tiza) en vez de quedarse con la marca/paleta original de la referencia.
 
 Ningún paso se salta ni se invierte el orden.
+
+---
+
+## Rediseños completos o propuestas visuales alternativas
+
+**Usar:** Hallmark (skill de diseño de `nutlope/hallmark`; el verbo `redesign` rehace el sistema y la composición, y `audit` solo reporta).
+
+Se usó para la propuesta v2 (ver `docs/v2-hallmark.md`). Cómo se trabajó:
+
+- Se clonó el repositorio y se corrió desde el clon, sin instalarlo en `~/.claude`. Antes se revisaron sus scripts; lo único con red es la generación de imágenes (Together API), que solo corre con `TOGETHER_API_KEY`.
+- El linter (`sloplint.mjs --render`) necesita `puppeteer-core` y Chrome (variables `HALLMARK_PUPPETEER` y `CHROME_PATH`) y un servidor de desarrollo corriendo; con `--before` y `--kept` registra el estado previo y comprueba que el rediseño conserve enlaces, campos y encabezados.
+- Un rediseño completo conserva contenido y cableado, pero cambia el sistema. Hallmark trata un `DESIGN.md` bloqueado como el sistema fijo; para la v2 se ignoró a propósito ese bloqueo, y está registrado en `docs/decisions.md`.
+- Se hace siempre en rama aparte y no se recompila la raíz sin decidirlo: `master` se publica como GitHub Pages.
+
+**No aplica** a ajustes pequeños de la v1: ahí se sigue el sistema de `DESIGN.md` con las herramientas de arriba.
+
+**Nota sobre animación:** las reglas de Framer Motion de este archivo son de la v1. La v2 no usa reveals (Solstice es un tema quieto), y sus botones y hovers son CSS con `transform` y `opacity`.
