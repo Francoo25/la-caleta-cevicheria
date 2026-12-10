@@ -31,4 +31,4 @@
 - Se quitaron el sello, el arco de texto, el mapa dibujado, la ola y los reveals con blur. "Abierto ahora" pasó a la sección de ubicación.
 - Linter de Hallmark: de 25 FAIL y 8 REFLEX a 0 y 0. Ver `docs/v2-hallmark.md`.
 - Fotos de reemplazo de Wikimedia Commons (con crédito en el pie); hay que cambiarlas por fotos propias antes de publicar.
-- No se recompiló la raíz: `master` y GitHub Pages siguen en la v1.
+- Publicada en la subcarpeta `/v2/` (`https://francoo25.github.io/la-caleta-cevicheria/v2/`, con `noindex`). La raíz sigue en la v1.

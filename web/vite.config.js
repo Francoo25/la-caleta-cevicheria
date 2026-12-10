@@ -13,12 +13,18 @@ import { defineConfig } from 'vite'
 // debe borrar, solo sobrescribir index.html y /bundle.
 // assetsDir usa "bundle" para no chocar con /assets (si el proyecto suma
 // imágenes reales más adelante).
-export default defineConfig({
-  plugins: [react()],
-  base: '/la-caleta-cevicheria/',
-  build: {
-    outDir: '..',
-    assetsDir: 'bundle',
-    emptyOutDir: false,
-  },
+// Modo "v2": la propuesta de Hallmark se compila en la subcarpeta /v2/ del
+// repo y se sirve en .../la-caleta-cevicheria/v2/, sin tocar el index.html ni
+// /bundle de la raiz (la v1). Uso: npm run build:v2
+export default defineConfig(({ mode }) => {
+  const v2 = mode === 'v2'
+  return {
+    plugins: [react()],
+    base: v2 ? '/la-caleta-cevicheria/v2/' : '/la-caleta-cevicheria/',
+    build: {
+      outDir: v2 ? '../v2' : '..',
+      assetsDir: 'bundle',
+      emptyOutDir: v2,
+    },
+  }
 })

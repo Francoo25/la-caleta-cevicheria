@@ -1,6 +1,11 @@
 # v2 - rediseño con Hallmark (rama `v2-hallmark`)
 
-Esta rama rehace la presentación del sitio con la skill de diseño [Hallmark](https://github.com/nutlope/hallmark) (tema Solstice, rediseño completo). Es una propuesta para comparar con la v1: **no está publicada**. La rama `master` y el sitio de GitHub Pages siguen en la v1 "La Pizarra del Muelle".
+Esta rama rehace la presentación del sitio con la skill de diseño [Hallmark](https://github.com/nutlope/hallmark) (tema Solstice, rediseño completo). Es una propuesta para comparar con la v1.
+
+- **v1 (la pizarra, vigente):** https://francoo25.github.io/la-caleta-cevicheria/
+- **v2 (propuesta, en subcarpeta, marcada `noindex`):** https://francoo25.github.io/la-caleta-cevicheria/v2/
+
+La v2 se publica compilada en la carpeta `v2/` de `master`; su código fuente vive en esta rama (`v2-hallmark`), porque el `web/` de `master` sigue siendo el de la v1.
 
 ## Qué cambió
 
@@ -55,6 +60,8 @@ npm install
 npm run dev     # http://localhost:5173/la-caleta-cevicheria/
 ```
 
-`npm run build` escribe `index.html` y `/bundle` en la raíz, que es lo que sirve GitHub Pages. Por eso **el build de la v2 no se commiteó**: se hará solo cuando se decida publicar, desde `master` tras el merge. Mientras tanto la raíz de esta rama sigue con el build de la v1.
+`npm run build:v2` compila la v2 en `v2/` (con `base: /la-caleta-cevicheria/v2/`, modo `v2` de `vite.config.js`) sin tocar el `index.html` ni el `/bundle` de la raíz. Para publicar un cambio de la v2: compilar en esta rama y llevar la carpeta `v2/` a `master` (`git checkout v2-hallmark -- v2`). El `npm run build` normal sigue compilando la v1 en la raíz desde `master`.
+
+Si se adopta la v2: cambiar las fotos, reescribir `DESIGN.md`, hacer merge a `master`, quitar el `noindex` de `web/index.html` y compilar en la raíz con `npm run build`.
 
 `DESIGN.md` y `PRODUCT.md` describen la v1 (pizarra). Si la v2 se adopta, hay que reescribir `DESIGN.md` con el sistema de arriba.
