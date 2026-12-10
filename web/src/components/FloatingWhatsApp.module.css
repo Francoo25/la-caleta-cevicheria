@@ -1,15 +1,11 @@
 .floatWhatsapp {
-  position: fixed;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--color-stamp);
-  color: var(--color-chalk-white);
-  box-shadow: var(--shadow-chalk);
+  position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-sticky);
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-accent-ink); border: 0;
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--color-ink) 45%, transparent);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
+.floatWhatsapp:hover { background: var(--color-accent-hover); }
+.floatWhatsapp:active { background: var(--color-accent-active); }
+.floatWhatsapp:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

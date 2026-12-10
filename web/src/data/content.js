@@ -46,3 +46,18 @@ export function isOpenNow(date = new Date()) {
   const isOpenHour = hour >= 11 && hour < 17
   return isOpenDay && isOpenHour
 }
+
+// Fotos de la biblioteca de Hallmark (Wikimedia Commons), puestas como
+// reemplazo hasta tener fotos propias del local. Cada una lleva su crédito.
+export const photos = {
+  hero: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ensenada_fish_market_2.jpg/1280px-Ensenada_fish_market_2.jpg',
+    alt: 'Pescado fresco colgado en hilera en un mercado',
+    credit: { name: 'Tomascastelazo', href: 'https://commons.wikimedia.org/wiki/File:Ensenada_fish_market_2.jpg', licence: 'CC BY-SA 3.0' },
+  },
+  carta: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Oweston_sting_fish_for_sale_at_Tsukiji_Fishmarket%2C_Tokyo-30.jpg/960px-Oweston_sting_fish_for_sale_at_Tsukiji_Fishmarket%2C_Tokyo-30.jpg',
+    alt: 'Pescado rojo de ojos rojos sobre hielo en un mercado',
+    credit: { name: 'MichaelMaggs', href: 'https://commons.wikimedia.org/wiki/File:Oweston_sting_fish_for_sale_at_Tsukiji_Fishmarket,_Tokyo-30.jpg', licence: 'CC BY-SA 3.0' },
+  },
+}

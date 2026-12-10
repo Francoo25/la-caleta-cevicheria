@@ -1,19 +1,8 @@
-.contact {
-  text-align: center;
-}
-
-.contactInner {
-  max-width: 34rem;
-  margin-inline: auto;
-}
-
-.contactSubtitle {
-  margin-top: var(--space-md);
-  color: var(--color-chalk-white);
-  opacity: 0.85;
-  font-size: 1.0625rem;
-}
-
-.cta {
-  margin-top: var(--space-xl);
+/* Hallmark · theme: Solstice · redesign: full · stamp and critique live in ../styles/global.css */
+.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns) var(--space-2xl); align-items: end; padding-block: var(--space-3xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.title { font-size: clamp(3rem, 5vw + 1rem, 6rem); max-width: 9ch; }
+.side { display: grid; gap: var(--space-lg); justify-items: start; }
+.cta { margin-top: var(--space-xs); }
+@media (max-width: 60rem) {
+  .inner { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl); }
 }

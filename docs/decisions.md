@@ -101,3 +101,13 @@ A diferencia de `farodev-site` (que primero publicó con `base: "/"` y tuvo que 
 **Por qué:** feedback directo del usuario viendo el sitio corriendo en local (`npm run dev`).
 
 **Bug encontrado y corregido antes de confirmar el cambio:** el CTA "Pedir por WhatsApp" del header aparecía también en la vista mobile, superpuesto al botón de abrir/cerrar el menú - mismo bug ya documentado en `farodev-site`: un empate de especificidad entre `.btn` (global) y `.headerCta` (CSS module, `display: none` en mobile) se resolvía a favor de quien se inyectaba último en el bundle final, y `main.jsx` importaba `App.jsx` (que arrastra el CSS de los componentes) antes que `global.css`. Se corrigió invirtiendo el orden de imports en `main.jsx` (estilos globales antes que `App`), verificado con Playwright (antes: el CTA visible con `display: flex` en mobile; después: oculto correctamente, `display: none`).
+
+---
+
+## 2026-12-10 - v2 con Hallmark en una rama aparte, sin tocar `master` ni el build publicado
+
+**Decisión:** el rediseño con Hallmark vive en la rama `v2-hallmark`, sin recompilar `index.html` ni `/bundle` de la raíz. Se ignoró a propósito el bloqueo del `DESIGN.md` de la v1 (la pizarra es el sistema fijo), porque el objetivo era ver cómo quedaría con Hallmark y compararlo.
+
+**Por qué:** `master` se publica como GitHub Pages desde la raíz, así que un build en esa rama cambiaría el sitio del portafolio sin que se haya elegido una dirección. Hallmark trata un `DESIGN.md` bloqueado como el sistema en cualquier profundidad de rediseño; para esta comparación se pidió lo contrario.
+
+**Cómo aplica:** para adoptar la v2, cambiar las fotos, reescribir `DESIGN.md`, hacer merge a `master` y correr `npm run build`. Para descartarla, borrar la rama. Se probó Hallmark desde un clon (no instalado en `~/.claude`); el linter y los scripts se revisaron antes de ejecutarlos.

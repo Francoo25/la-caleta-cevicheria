@@ -35,7 +35,7 @@ export default function IconSprite() {
 
 export function Icon({ name, size = 16, className = '' }) {
   return (
-    <svg className={`icon ${className}`} width={size} height={size}>
+    <svg className={`icon ${className}`} width={size} height={size} aria-hidden="true">
       <use href={`#icon-${name}`} />
     </svg>
   )

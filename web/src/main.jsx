@@ -7,7 +7,6 @@ import { createRoot } from 'react-dom/client'
 // específico - y en JS de módulos ES, App (importado primero) inyecta su
 // CSS de componentes antes que estos estilos globales. Mismo bug ya
 // documentado y corregido en farodev-site (docs/decisions.md de ese repo).
-import './styles/tokens.css'
 import './styles/global.css'
 import App from './App.jsx'
 

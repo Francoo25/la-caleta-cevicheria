@@ -4,3 +4,4 @@
 Thumbs.db
 web/node_modules
 web/dist
+.hallmark/

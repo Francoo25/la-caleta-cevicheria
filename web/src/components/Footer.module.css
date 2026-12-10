@@ -1,31 +1,9 @@
-.footer {
-  position: relative;
-  background: var(--color-board-soft);
-  padding-block: var(--space-lg);
-}
-
-.waveSeam {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
-  height: 32px;
-  display: block;
-  color: var(--color-board-soft);
-}
-
-.inner {
-  text-align: center;
-  color: var(--color-chalk-white);
-  opacity: 0.8;
-  font-size: var(--text-body-sm);
-}
-.inner p + p {
-  margin-top: var(--space-2xs);
-}
-
-.credit a {
-  color: var(--color-chalk-yellow);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.footer { padding-block: var(--space-xl) var(--space-2xl); }
+.inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns) var(--space-2xl); }
+.col { display: grid; align-content: start; gap: var(--space-xs); font: 400 var(--text-md)/1.5 var(--font-body); color: var(--color-ink-2); }
+.col a { color: var(--color-ink); }
+.col a:hover { color: var(--color-accent); }
+.brand { font: 400 var(--text-xl)/1.1 var(--font-display); color: var(--color-ink); }
+@media (max-width: 52rem) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
 }
