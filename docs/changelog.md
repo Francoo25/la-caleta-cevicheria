@@ -23,3 +23,12 @@
 - Corregido antes de confirmar el cambio: el CTA "Pedir por WhatsApp" del header aparecía también en mobile superpuesto al botón de menú - mismo bug de orden de imports CSS (`.btn` global ganándole al `display: none` del módulo) ya documentado y resuelto en `farodev-site`.
 - La versión anterior (HTML/CSS/JS plano, sin build step) queda archivada en `archive/index-v1.html` como referencia histórica. De ahora en adelante los cambios al sitio se hacen en `web/src/` y se compilan con `npm run build`.
 - Verificado con Playwright en desktop (1400px), tablet (800px) y mobile (390px): sin errores de consola ni requests fallidos, reveal/hover/menú móvil funcionando.
+
+## 2026-12-10 - v2: rediseño con Hallmark (rama `v2-hallmark`, sin publicar)
+
+- Rediseño completo de la presentación con la skill Hallmark (tema Solstice): papel crema, tinta marrón, serif Yeseva One y un solo bermellón, en lugar de la pizarra. Mismo contenido, enlaces y lógica de abierto/cerrado.
+- Hero con foto, carta como recuadro de papel con precios en serif, banda marrón de ubicación, cierre con frase grande y pie en tres columnas.
+- Se quitaron el sello, el arco de texto, el mapa dibujado, la ola y los reveals con blur. "Abierto ahora" pasó a la sección de ubicación.
+- Linter de Hallmark: de 25 FAIL y 8 REFLEX a 0 y 0. Ver `docs/v2-hallmark.md`.
+- Fotos de reemplazo de Wikimedia Commons (con crédito en el pie); hay que cambiarlas por fotos propias antes de publicar.
+- Publicada en la subcarpeta `/v2/` (`https://francoo25.github.io/la-caleta-cevicheria/v2/`, con `noindex`). La raíz sigue en la v1.
