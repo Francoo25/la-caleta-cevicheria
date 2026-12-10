@@ -70,6 +70,8 @@ components:
 
 # Design System: La Caleta Cevichería
 
+> Este documento describe la **v1** ("La Pizarra del Muelle"), la versión vigente. La propuesta v2 usa otro sistema (papel crema, serif Yeseva One, un solo bermellón, tema Solstice de Hallmark); sus tokens y reglas están en `docs/v2-hallmark.md` y en el código de la rama `v2-hallmark`. Si la v2 se adopta, este archivo se reescribe.
+
 ## Overview
 
 **Creative North Star: "La Pizarra del Muelle"**
